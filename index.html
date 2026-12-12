@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¡Feliz cumpleaños!</title>
+<style>
+  :root {
+    --bg1: #fde7f1;
+    --bg2: #e3f1ff;
+    --ink: #4a3f5c;
+    --pink: #ff8fbf;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(160deg, var(--bg1), var(--bg2));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px 16px; overflow-x: hidden; text-align: center;
+  }
+  h1 { margin: 0 0 4px; font-size: clamp(1.7rem, 6vw, 2.8rem); letter-spacing: .5px; }
+  h1 span { color: var(--pink); }
+  p.sub { margin: 0 0 8px; font-size: clamp(1rem, 3.5vw, 1.25rem); opacity: .85; }
+  svg { width: min(92vw, 460px); height: auto; overflow: visible; }
+  button {
+    margin-top: 10px; border: 0; cursor: pointer;
+    background: var(--pink); color: #fff; font: inherit; font-weight: 700;
+    padding: 12px 26px; border-radius: 999px; font-size: 1.05rem;
+    box-shadow: 0 6px 0 #e0629b; transition: transform .1s, box-shadow .1s;
+  }
+  button:active { transform: translateY(4px); box-shadow: 0 2px 0 #e0629b; }
+  .msg { min-height: 1.6em; margin-top: 14px; font-size: 1.1rem; }
+
+  /* animaciones */
+  .gill-l { transform-origin: 128px 170px; animation: wiggleL 2.6s ease-in-out infinite; }
+  .gill-r { transform-origin: 272px 170px; animation: wiggleR 2.6s ease-in-out infinite; }
+  @keyframes wiggleL { 50% { transform: rotate(-4deg); } }
+  @keyframes wiggleR { 50% { transform: rotate(4deg); } }
+  .axo { animation: bob 3s ease-in-out infinite; transform-origin: 200px 300px; }
+  @keyframes bob { 50% { transform: translateY(-4px); } }
+  .tail { transform-origin: 300px 300px; animation: tail 2.4s ease-in-out infinite; }
+  @keyframes tail { 50% { transform: rotate(-8deg); } }
+  .flame { transform-origin: 200px 240px; animation: flicker .7s ease-in-out infinite alternate; }
+  @keyframes flicker { from { transform: scale(1, 1) rotate(-3deg);} to { transform: scale(.88, 1.12) rotate(3deg);} }
+  .blink { transform-origin: 200px 172px; animation: blink 4.5s infinite; }
+  @keyframes blink { 0%, 93%, 100% { transform: scaleY(1);} 96% { transform: scaleY(.1);} }
+  .out .flame { display: none; }
+  .smoke { opacity: 0; }
+  .out .smoke { animation: smoke 1.6s ease-out forwards; }
+  @keyframes smoke { 0% { opacity: .7; transform: translateY(0);} 100% { opacity: 0; transform: translateY(-30px);} }
+
+  .confetti {
+    position: fixed; top: -12px; width: 10px; height: 14px; border-radius: 2px;
+    animation: fall linear forwards; pointer-events: none; z-index: 10;
+  }
+  @keyframes fall { to { transform: translateY(110vh) rotate(720deg); } }
+  @media (prefers-reduced-motion: reduce) {
+    .gill-l, .gill-r, .axo, .flame, .blink, .tail { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<h1>¡Feliz cumpleaños, <span id="nombre">amigo</span>! 🎉</h1>
+<p class="sub">Un ajolote vino a festejarte</p>
+
+<svg id="scene" viewBox="0 0 400 400" role="img" aria-label="Un ajolote gris con gorrito de cumpleaños frente a una mesita con un pastelito">
+  <defs>
+    <!-- branquia en forma de pétalo redondeado, apunta hacia arriba -->
+    <path id="petal" d="M0 0 C-12 -8 -15 -34 0 -54 C15 -34 12 -8 0 0Z"/>
+    <g id="gill">
+      <g fill="#a3a7bb" stroke="#a3a7bb" stroke-width="5" stroke-linejoin="round">
+        <use href="#petal" transform="rotate(-34) scale(.78)"/>
+        <use href="#petal" transform="rotate(34) scale(.78)"/>
+        <use href="#petal"/>
+      </g>
+      <g fill="#bcc0cf">
+        <use href="#petal" transform="rotate(-34) scale(.78)"/>
+        <use href="#petal" transform="rotate(34) scale(.78)"/>
+        <use href="#petal"/>
+      </g>
+      <g stroke="#d9dbe6" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M0 -8 Q1 -28 0 -44"/>
+        <path d="M-4 -8 Q-12 -20 -17 -30"/>
+        <path d="M4 -8 Q12 -20 17 -30"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- globos de fondo -->
+  <g opacity=".9">
+    <ellipse cx="40" cy="60" rx="16" ry="20" fill="#ffb3d1"/><path d="M40 80 q-4 25 5 50" stroke="#c9b6d9" fill="none" stroke-width="2"/>
+    <ellipse cx="362" cy="50" rx="16" ry="20" fill="#a8d8ff"/><path d="M362 70 q6 25 -5 55" stroke="#c9b6d9" fill="none" stroke-width="2"/>
+    <ellipse cx="78" cy="30" rx="12" ry="16" fill="#ffe08a"/><path d="M78 46 q4 20 -2 40" stroke="#c9b6d9" fill="none" stroke-width="2"/>
+  </g>
+
+  <g class="axo">
+    <!-- puntita de la cola asomando junto a la mesa -->
+    <g class="tail">
+      <ellipse cx="334" cy="292" rx="30" ry="12" transform="rotate(-22 334 292)" fill="#cdd0dc" stroke="#a3a7bb" stroke-width="2.5"/>
+      <path d="M312 296 Q334 282 354 276" stroke="#e3e5ec" stroke-width="5" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- branquias (detrás de la cabeza) -->
+    <g class="gill-l">
+      <use href="#gill" transform="translate(134 140) rotate(-35)"/>
+      <use href="#gill" transform="translate(124 166) rotate(-68)"/>
+      <use href="#gill" transform="translate(126 192) rotate(-100)"/>
+    </g>
+    <g class="gill-r">
+      <use href="#gill" transform="translate(266 140) rotate(35)"/>
+      <use href="#gill" transform="translate(276 166) rotate(68)"/>
+      <use href="#gill" transform="translate(274 192) rotate(100)"/>
+    </g>
+
+    <!-- cuerpito -->
+    <ellipse cx="200" cy="268" rx="54" ry="58" fill="#cdd0dc" stroke="#a3a7bb" stroke-width="2.5"/>
+    <ellipse cx="200" cy="276" rx="34" ry="40" fill="#ebecf2"/>
+
+    <!-- bracitos apoyados en la mesa -->
+    <ellipse cx="150" cy="282" rx="11" ry="22" transform="rotate(18 150 282)" fill="#cdd0dc" stroke="#a3a7bb" stroke-width="2.5"/>
+    <ellipse cx="250" cy="282" rx="11" ry="22" transform="rotate(-18 250 282)" fill="#cdd0dc" stroke="#a3a7bb" stroke-width="2.5"/>
+
+    <!-- cabeza redondita -->
+    <ellipse cx="200" cy="172" rx="88" ry="66" fill="#cdd0dc" stroke="#a3a7bb" stroke-width="2.5"/>
+    <ellipse cx="200" cy="192" rx="58" ry="32" fill="#dcdee8" opacity=".7"/>
+
+    <!-- cara tierna -->
+    <g class="blink">
+      <circle cx="162" cy="174" r="10" fill="#2d2a3a"/><circle cx="238" cy="174" r="10" fill="#2d2a3a"/>
+      <circle cx="166" cy="170" r="4" fill="#fff"/><circle cx="242" cy="170" r="4" fill="#fff"/>
+      <circle cx="158" cy="178" r="1.8" fill="#fff"/><circle cx="234" cy="178" r="1.8" fill="#fff"/>
+    </g>
+    <ellipse cx="139" cy="194" rx="14" ry="9" fill="#ff9ebf" opacity=".75"/>
+    <ellipse cx="261" cy="194" rx="14" ry="9" fill="#ff9ebf" opacity=".75"/>
+    <path d="M190 190 Q195 199 200 191 Q205 199 210 190" stroke="#2d2a3a" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- gorrito -->
+    <g transform="rotate(-8 200 120)">
+      <path d="M170 122 L200 50 L230 122 Z" fill="#ffd166"/>
+      <path d="M188 84 L212 84 L219 104 L181 104 Z" fill="#ff8fbf"/>
+      <rect x="165" y="116" width="70" height="12" rx="6" fill="#7ed6df"/>
+      <circle cx="200" cy="48" r="9" fill="#ff8fbf"/>
+      <circle cx="197" cy="68" r="3" fill="#fff"/><circle cx="208" cy="96" r="3" fill="#fff"/><circle cx="191" cy="110" r="3" fill="#fff"/>
+    </g>
+  </g>
+
+  <!-- mesita con mantel -->
+  <path d="M62 306 Q200 288 338 306 L352 392 L48 392 Z" fill="#ffc7de"/>
+  <ellipse cx="200" cy="303" rx="138" ry="13" fill="#ffe3ee"/>
+  <g fill="#fff" opacity=".85">
+    <circle cx="90" cy="345" r="5"/><circle cx="140" cy="365" r="5"/><circle cx="200" cy="342" r="5"/>
+    <circle cx="260" cy="365" r="5"/><circle cx="312" cy="345" r="5"/><circle cx="105" cy="379" r="4"/><circle cx="295" cy="379" r="4"/>
+  </g>
+
+  <!-- pastelito -->
+  <ellipse cx="200" cy="302" rx="52" ry="9" fill="#fff"/>
+  <rect x="166" y="266" width="68" height="36" rx="9" fill="#fff0d9"/>
+  <path d="M166 276 q0 -12 12 -12 h44 q12 0 12 12 q-6 10 -11 2 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -12 0 q-6 10 -11 -2 z" fill="#ff9ec4"/>
+  <rect x="166" y="288" width="68" height="5" fill="#ffd166" opacity=".8"/>
+  <circle cx="180" cy="282" r="2" fill="#7ed6df"/><circle cx="200" cy="285" r="2" fill="#fff"/><circle cx="219" cy="282" r="2" fill="#ffd166"/>
+  <circle cx="183" cy="262" r="6" fill="#e84a7f"/><path d="M183 256 q4 -8 8 -9" stroke="#5d8a4a" stroke-width="2" fill="none"/>
+  <rect x="197" y="240" width="6" height="24" rx="2" fill="#7ed6df"/>
+  <path d="M197 248 l6 4 M197 256 l6 4" stroke="#fff" stroke-width="2"/>
+  <g class="flame">
+    <path d="M200 218 Q190 232 200 240 Q210 232 200 218 Z" fill="#ffb347"/>
+    <path d="M200 226 Q196 234 200 239 Q204 234 200 226 Z" fill="#fff3b0"/>
+  </g>
+  <g class="smoke" stroke="#b9bcca" stroke-width="3" fill="none" stroke-linecap="round">
+    <path d="M200 236 q-6 -8 0 -14 q6 -6 0 -12"/>
+  </g>
+</svg>
+
+<button id="btn">🕯️ Soplar la vela</button>
+<div class="msg" id="msg">Pide un deseo…</div>
+
+<script>
+  // ✏️ Cambia aquí el nombre y el mensaje
+  const NOMBRE = "amigo";
+  const MENSAJE_FINAL = "¡Que se cumpla tu deseo! Que tengas un año increíble 💖";
+
+  document.getElementById("nombre").textContent = NOMBRE;
+  const scene = document.getElementById("scene");
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("btn");
+  let out = false;
+
+  function confetti(n = 70) {
+    const colors = ["#ff8fbf", "#ffd166", "#7ed6df", "#a8d8ff", "#c7a6ff"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("div");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = colors[i % colors.length];
+      c.style.animationDuration = 2.5 + Math.random() * 2.5 + "s";
+      c.style.animationDelay = Math.random() * 0.6 + "s";
+      document.body.appendChild(c);
+      setTimeout(() => c.remove(), 6000);
+    }
+  }
+
+  btn.addEventListener("click", () => {
+    out = !out;
+    scene.classList.toggle("out", out);
+    if (out) {
+      msg.textContent = MENSAJE_FINAL;
+      btn.textContent = "🔥 Prender de nuevo";
+      confetti();
+    } else {
+      msg.textContent = "Pide un deseo…";
+      btn.textContent = "🕯️ Soplar la vela";
+    }
+  });
+</script>
+</body>
+</html>
